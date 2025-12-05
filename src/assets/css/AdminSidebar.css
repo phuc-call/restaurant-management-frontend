@@ -1,0 +1,106 @@
+/* Sidebar Modern Style */
+.admin-sidebar {
+  width: 260px;
+  background: #1f2a37; /* Xanh than đậm hiện đại */
+  color: #ffffff;
+  height: 100%;
+  min-height: 100vh;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+  padding: 0;
+  font-family: "Lato", sans-serif;
+}
+
+.sidebar-header {
+  text-align: center;
+  padding: 22px 0;
+  border-bottom: 1px solid #2f3b4a;
+}
+
+.sidebar-title {
+  font-size: 15px;
+  color: #ffb347; /* Vàng cam nhấn */
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* MENU GROUP */
+.sidebar-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-group-title {
+  padding: 16px 20px 6px;
+  font-size: 11px;
+  color: #a5b4c3;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.menu-item a,
+.dropdown-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #eceff4;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 12px 20px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* ICON */
+.menu-icon {
+  font-size: 18px;
+}
+
+/* Hover */
+.menu-item:hover a,
+.dropdown-btn:hover {
+  background: #2a3b4f;
+  color: #ffb347;
+}
+
+/* DROPDOWN */
+.menu-dropdown {
+  width: 100%;
+}
+
+.dropdown-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.dropdown-btn .rotate {
+  transform: rotate(180deg);
+  transition: transform 0.2s ease;
+}
+
+.dropdown-list {
+  list-style: none;
+  padding-left: 40px;
+  background: #25323f;
+}
+
+.dropdown-list li a {
+  padding: 10px 20px;
+  display: block;
+  font-size: 13.5px;
+  color: #d7dde5;
+}
+
+.dropdown-list li a:hover {
+  color: #ffb347;
+}
+
+/* Active link (bạn có thể thêm logic active) */
+.menu-item a.active {
+  background: #2a3b4f;
+  color: #ffb347;
+}

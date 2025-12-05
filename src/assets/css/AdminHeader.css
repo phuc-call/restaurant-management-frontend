@@ -1,0 +1,20 @@
+/* Basic header styles for admin header */
+.admin-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 20px;
+	height: 70px;
+}
+
+.search-bar {
+	display: flex;
+	align-items: center;
+	background: rgba(255,255,255,0.04);
+	padding: 8px 12px;
+	border-radius: 8px;
+}
+
+.header-right { display: flex; gap: 12px; align-items: center; }
+.badge-count { background: #ff4d4f; color: white; padding: 2px 6px; border-radius: 10px; font-size: 11px; }
+

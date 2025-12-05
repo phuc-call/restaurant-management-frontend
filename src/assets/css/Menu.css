@@ -1,0 +1,218 @@
+/* ===========================
+   MENU BANNER
+=========================== */
+.menu-banner {
+  position: relative;
+  height: 45vh;
+  background: url("../images/Banner1.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.menu-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: brightness(1.2);
+  z-index: 1;
+}
+
+.menu-title {
+  z-index: 2;
+  font-size: 2.8rem;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: #111;
+}
+
+.menu-subtitle {
+  z-index: 2;
+  color: #555;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+/* ===========================
+   CATEGORY
+=========================== */
+.category-tabs {
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+.nav-tabs .nav-link {
+  color: #333 !important;
+  padding: 8px 22px;
+  font-weight: 600;
+}
+
+.nav-tabs .nav-link.active {
+  color: #c5a059 !important;
+  border-bottom: 2px solid #c5a059 !important;
+}
+
+/* ===========================
+   MENU CARD (FINAL OPTIMIZED)
+=========================== */
+.menu-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  transition: 0.25s ease;
+  height: 410px; /* Giữ card gọn đẹp */
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-img-box {
+  height: auto;
+  width: 100%;
+  overflow: hidden;
+}
+
+.menu-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-info {
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* NAME — 1 dòng */
+.menu-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: "Playfair Display", serif;
+  color: #111;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* DESCRIPTION — 1 dòng */
+.menu-desc {
+  color: #666;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Detail button */
+.btn-detail {
+  background: transparent;
+  border: none;
+  color: #2a7de1;
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: fit-content;
+  transition: 0.2s ease;
+  margin-bottom: 12px;
+}
+
+.btn-detail:hover {
+  opacity: 0.7;
+}
+
+/* BOTTOM */
+.menu-bottom {
+  margin-top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #c5a059;
+}
+
+/* ADD BUTTON */
+.btn-add {
+  background: #c5a059;
+  border: none;
+  width: 32px;
+  height: 32px;
+  font-size: 21px;
+  font-weight: bold;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-add:hover {
+  background: #b38a4c;
+}
+
+/* CART AREA (KEEP ORIGINAL) */
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  background: #c5a059;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border: none;
+}
+
+.qty-number {
+  font-weight: bold;
+}
+
+/* CART LAYOUT */
+.cart-wrapper {
+  background: #fafafa;
+  padding: 25px;
+  border-left: 2px solid #eee;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  gap: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cart-col.name {
+  flex: 1 1 auto;
+}
+
+.cart-col.qty {
+  flex: 0 0 120px;
+}
+
+.cart-col.price {
+  flex: 0 0 90px;
+  text-align: right;
+}
+
+/* Fix name long */
+.cart-item-name {
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

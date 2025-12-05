@@ -1,0 +1,314 @@
+/* --- Import Fonts sang trọng --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* Bảng màu 5 Sao: Sáng - Vàng Kim - Đen Huyền Bí */
+  --primary-bg: #ffffff;        /* Nền trắng sạch */
+  --secondary-bg: #f9f9f9;      /* Nền xám khói nhẹ */
+  --text-main: #1a1a1a;         /* Chữ đen đậm dễ đọc */
+  --text-muted: #666666;        /* Chữ phụ màu xám */
+  --gold-accent: #c5a059;       /* Vàng Champagne sang trọng */
+  --gold-hover: #b08d4b;
+  --dark-overlay: rgba(0, 0, 0, 0.4);
+}
+
+body {
+  background-color: var(--primary-bg);
+  color: var(--text-main);
+  font-family: 'Lato', sans-serif; /* Font chữ nội dung hiện đại */
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, .brand-font {
+  font-family: 'Playfair Display', serif; /* Font tiêu đề có chân quý phái */
+  letter-spacing: 0.5px;
+}
+
+/* --- 1. HEADER (Trong suốt & Sang trọng) --- */
+/* =========================================
+   HEADER CHO TRANG LOGIN / REGISTER
+========================================= */
+/* HEADER LUÔN TRẮNG */
+.white-header {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(0,0,0,0.1) !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Màu chữ khi header trắng */
+.white-header .navbar-brand,
+.white-header .nav-link,
+.white-header .icon-btn {
+  color: #1a1a1a !important;
+}
+
+/* Hover vàng đẹp */
+.white-header .nav-link:hover {
+  color: #c5a059 !important;
+}
+
+
+/* --- 2. HERO / BANNER (Video nền cố định) --- */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Quan trọng cho hiệu ứng Parallax */
+  z-index: 0; 
+}
+
+.hero-video {
+  position: fixed; /* Video đứng yên khi cuộn (Parallax) */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.hero-overlay {
+  position: fixed; /* Overlay đứng yên cùng video */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+  z-index: -1;
+}
+
+.hero-content {
+  text-align: center;
+  color: #fff;
+  z-index: 1;
+  max-width: 800px;
+  padding: 0 20px;
+  /* Hiệu ứng trôi nhẹ lên khi load */
+  animation: fadeUp 1.2s ease-out;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.hero-subtitle {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  letter-spacing: 1px;
+}
+
+/* Nút bấm sang trọng */
+.btn-gold {
+  background-color: var(--gold-accent);
+  color: #fff;
+  border: 1px solid var(--gold-accent);
+  padding: 12px 35px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  border-radius: 0; /* Vuông vức sang trọng */
+}
+
+.btn-gold:hover {
+  background-color: transparent;
+  color: var(--gold-accent);
+}
+
+.btn-outline-white {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 12px 35px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-white:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* --- 3. MAIN SECTION (Hiệu ứng "Rút thư") --- */
+.main-wrapper {
+  position: relative;
+  z-index: 10; /* Nằm đè lên video */
+  background-color: var(--primary-bg);
+  /* Tạo bo góc trên để giống nắp phong bì hoặc tờ giấy */
+  border-top-left-radius: 50px; 
+  border-top-right-radius: 50px;
+  box-shadow: 0 -20px 50px rgba(0,0,0,0.2);
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+  margin-top: 0; /* Không dùng số âm nữa */
+  min-height: 100vh;
+}
+
+/* Các section bên trong */
+.luxury-text-block {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.section-heading {
+  font-size: 2.5rem;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  color: var(--gold-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Card hình ảnh hiện đại */
+.luxury-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  margin-bottom: 3rem;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  transition: transform 0.5s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-10px);
+}
+
+.luxury-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.luxury-card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  padding: 2rem;
+  color: #fff;
+  opacity: 0; /* Ẩn đi, hiện khi hover hoặc scroll tới */
+  transition: opacity 0.5s ease;
+}
+
+.luxury-card:hover .card-content-overlay,
+.luxury-card.visible .card-content-overlay {
+  opacity: 1;
+}
+
+/* Animation Utilities */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- FOOTER & FORM --- */
+.site-footer {
+  background-color: #111; /* Đen tuyền */
+  color: #ccc;
+  position: relative;
+  z-index: 10;
+}
+/* Form Styles cho Login/Register (chuyển sang trắng sang trọng) */
+.auth-card {
+  background: #fff !important;
+  color: #333 !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1) !important;
+}
+.auth-title { color: var(--text-main) !important; }
+.auth-btn { background-color: var(--text-main) !important; color: #fff !important; }
+/* --- Nút Chính (Primary): View Menu --- */
+.btn-gold {
+  background-color: #c5a059; /* Màu vàng Champagne sang trọng */
+  border: 1px solid #c5a059; /* Viền cùng màu */
+  color: #fff !important;    /* Chữ trắng */
+  
+  /* Typography sang trọng */
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase; /* Chữ in hoa */
+  letter-spacing: 2px;       /* Giãn chữ rộng ra cho thoáng */
+  font-size: 0.85rem;
+  
+  /* Kích thước nút */
+  padding: 14px 40px;        /* Nút to, rộng tạo cảm giác quyền lực */
+  border-radius: 0;          /* Vuông vức (Luxury style) hoặc để 2px nếu thích mềm */
+  
+  /* Hiệu ứng chuyển động */
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4); /* Đổ bóng vàng nhẹ */
+}
+
+/* Hover vào nút chính: Đổi sang nền trắng, chữ vàng */
+.btn-gold:hover {
+  background-color: #fff;
+  border-color: #fff;
+  color: #c5a059 !important;
+  transform: translateY(-2px); /* Nhấc nhẹ nút lên */
+  box-shadow: 0 8px 25px rgba(197, 160, 89, 0.6);
+}
+
+/* --- Nút Phụ (Secondary): Reservations --- */
+.btn-outline-white {
+  background-color: transparent; /* Trong suốt để thấy Video nền */
+  border: 1px solid rgba(255, 255, 255, 0.7); /* Viền trắng hơi mờ nhẹ */
+  color: #fff !important;
+  
+  /* Typography giống nút trên */
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  
+  padding: 14px 40px;
+  border-radius: 0;
+  transition: all 0.4s ease;
+}
+
+/* Hover vào nút phụ: Nền trắng, chữ đen (hoặc xám đậm) */
+.btn-outline-white:hover {
+  background-color: #fff;
+  border-color: #fff;
+  color: #1a1a1a !important; /* Chữ đen tương phản mạnh */
+  transform: translateY(-2px);
+}
