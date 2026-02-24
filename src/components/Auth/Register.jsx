@@ -3,6 +3,7 @@ import { Form, Button, Container, Row, Col, Card } from "react-bootstrap";
 import { FaEnvelope, FaLock, FaUser } from "react-icons/fa";
 import "../../assets/css/auth.css";
 import CONFIG from "../../config";
+import ToastMessage from "../../service/ToastMessage";
 
 const RegisterForm = () => {
   const [formData, setFormData] = useState({
@@ -15,26 +16,49 @@ const RegisterForm = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
+  const [toast, setToast] = useState({
+    show: false,
+    message: "",
+    variant: "danger",
+  });
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    try {
-      const res = await fetch(`${CONFIG.API_BASE_URL}/public/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+  try {
+    const res = await fetch(`${CONFIG.API_BASE_URL}/public/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      setToast({
+        show: true,
+        message: "Register successful!",
+        variant: "success",
       });
+    } else {
+      // ✅ BACKEND TRẢ Map<String, String>
+      const errorMessage = Object.values(data)[0];
 
-      const data = await res.json();
-
-      if (res.ok) alert("Register successful!");
-      else alert(data.message || "Register failed");
-    } catch (err) {
-      console.error(err);
-      alert("Error connecting to server");
+      setToast({
+        show: true,
+        message: errorMessage,
+        variant: "danger",
+      });
     }
-  };
+  } catch (err) {
+    setToast({
+      show: true,
+      message: "Không kết nối được server",
+      variant: "danger",
+    });
+  }
+};
+
 
   return (
     <Container className="auth-wrapper">
@@ -43,7 +67,7 @@ const RegisterForm = () => {
           <Card className="auth-card">
             <h2 className="auth-title">Register</h2>
 
-            <Form onSubmit={handleSubmit}>
+            <Form onSubmit={handleSubmit} noValidate>
               <Form.Group className="mb-3">
                 <Form.Label>Email</Form.Label>
                 <div className="input-group">
@@ -51,12 +75,12 @@ const RegisterForm = () => {
                     <FaEnvelope />
                   </span>
                   <Form.Control
-                    type="email"
+                   type="text"
                     name="email"
                     className="auth-input"
                     value={formData.email}
                     onChange={handleChange}
-                    required
+                
                   />
                 </div>
               </Form.Group>
@@ -73,7 +97,7 @@ const RegisterForm = () => {
                     className="auth-input"
                     value={formData.userName}
                     onChange={handleChange}
-                    required
+                   
                   />
                 </div>
               </Form.Group>
@@ -90,7 +114,7 @@ const RegisterForm = () => {
                     className="auth-input"
                     value={formData.password}
                     onChange={handleChange}
-                    required
+                    
                   />
                 </div>
               </Form.Group>
@@ -101,7 +125,15 @@ const RegisterForm = () => {
             </Form>
           </Card>
         </Col>
+
       </Row>
+      <ToastMessage
+        show={toast.show}
+        message={toast.message}
+        variant={toast.variant}
+        onClose={() => setToast({ ...toast, show: false })}
+      />
+
     </Container>
   );
 };

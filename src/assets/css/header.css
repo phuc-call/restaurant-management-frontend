@@ -1,0 +1,20 @@
+.brand-gold {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #d4af37 !important; /* vàng gold */
+  letter-spacing: 1.5px;
+  text-shadow:
+    0 0 6px rgba(212, 175, 55, 0.6),
+    0 0 14px rgba(212, 175, 55, 0.5),
+    0 0 30px rgba(212, 175, 55, 0.4);
+  transition: all 0.3s ease;
+}
+
+.brand-gold:hover {
+  color: #f4d03f !important;
+  text-shadow:
+    0 0 10px rgba(244, 208, 63, 0.9),
+    0 0 25px rgba(244, 208, 63, 0.8),
+    0 0 45px rgba(244, 208, 63, 0.6);
+}

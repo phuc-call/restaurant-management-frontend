@@ -1,6 +1,7 @@
 import axios from "axios";
 
 const API_BASE = "http://localhost:8080/api/public";
+const API_ADMIN = "http://localhost:8080/api/admin";
 
 // LẤY MENU ITEMS (CÓ FILTER + PHÂN TRANG)
 export const fetchMenuItems = async (filters = {}) => {
@@ -36,6 +37,23 @@ export const fetchCategoryById = async (id) => {
     return null;
   }
 };
+//XOÁ MENUITRE
+export const fetchDeleteMenuItem = async (id) => {
+  try {
+    if (!id) return null;
+
+    const res = await axios.delete(`${API_ADMIN}/menus/${id}`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+
+    return res.data;
+  } catch (err) {
+    console.error("Delete menu item error:", err);
+    throw err;
+  }
+};
 
 // LẤY TẤT CẢ CATEGORY
 export const fetchCategories = async () => {
@@ -46,4 +64,52 @@ export const fetchCategories = async () => {
     console.error("Fetch categories error:", err);
     return [];
   }
+};
+
+// UPDATE MENU ITEM (MULTIPART)
+export const updateMenuItem = async (menuId, dto, files = []) => {
+  try {
+    const formData = new FormData();
+
+    // dto (JSON → String)
+    formData.append(
+      "dto",
+      new Blob([JSON.stringify(dto)], { type: "application/json" })
+    );
+
+    // files
+    if (files && files.length > 0) {
+      files.forEach((file) => formData.append("files", file));
+    }
+
+    const res = await axios.put(`${API_ADMIN}/menus/${menuId}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+
+    return res.data;
+  } catch (err) {
+    console.error("Update menu item error:", err);
+    throw err;
+  }
+};
+export const importMenuExcel = (excelFile, imageFiles) => {
+  const formData = new FormData();
+
+  formData.append("file", excelFile);
+
+  if (imageFiles && imageFiles.length > 0) {
+    imageFiles.forEach((img) => {
+      formData.append("images", img);
+    });
+  }
+
+  return axios.post(`${API_ADMIN}/excel/menuItem`, formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+  });
 };

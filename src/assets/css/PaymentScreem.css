@@ -1,0 +1,7 @@
+.cashier-screen {
+  height: calc(100vh - 120px); /* trừ header/navbar */
+}
+.cashier-screen > .col-md-7,
+.cashier-screen > .col-md-5 {
+  height: 100%;
+}

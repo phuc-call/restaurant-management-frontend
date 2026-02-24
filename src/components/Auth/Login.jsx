@@ -51,6 +51,10 @@ const LoginForm = () => {
         });
 
         const user = await userRes.json();
+        // 🔐 Lưu thông tin đăng nhập
+        localStorage.setItem("role", user.roleNames?.[0]); // ADMIN / MANAGER / STAFF
+        localStorage.setItem("position", user.position);   // KITCHEN / SERVICE / COUNTER
+
 
         // Điều hướng theo role
         if (user.roleNames?.includes("ADMIN")) {
@@ -58,7 +62,14 @@ const LoginForm = () => {
         } else if (user.roleNames?.includes("MANAGER")) {
           navigate("/manager/dashboard");
         } else if (user.roleNames?.includes("STAFF")) {
-          navigate("/staff/dashboard");
+          if (user.roleNames?.includes("STAFF")) {
+            if (user.position === "KITCHEN") {
+              navigate("/kitchen/dashboard");
+            } else {
+              navigate("/staff/dashboard");
+            }
+          }
+
         } else {
           navigate("/");
         }
@@ -81,7 +92,7 @@ const LoginForm = () => {
             {error && <Alert variant="danger">{error}</Alert>}
             {success && <Alert variant="success">{success}</Alert>}
 
-            <Form onSubmit={handleSubmit}>
+            <Form onSubmit={handleSubmit} noValidate>
               <Form.Group className="mb-3">
                 <Form.Label>Email</Form.Label>
                 <div className="input-group">
@@ -89,12 +100,12 @@ const LoginForm = () => {
                     <FaEnvelope />
                   </span>
                   <Form.Control
-                    type="email"
+                    type="text"
                     name="email"
                     className="auth-input"
                     value={formData.email}
                     onChange={handleChange}
-                    required
+
                   />
                 </div>
               </Form.Group>
@@ -111,7 +122,7 @@ const LoginForm = () => {
                     className="auth-input"
                     value={formData.password}
                     onChange={handleChange}
-                    required
+
                   />
                 </div>
               </Form.Group>

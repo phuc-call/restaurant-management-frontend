@@ -1,0 +1,35 @@
+/* Hiệu ứng chớp đỏ cảnh báo */
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(220, 53, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+  }
+}
+
+.urgent-booking {
+  animation: pulse-red 2s infinite;
+  border: 1px solid #dc3545 !important;
+}
+
+.card-modern {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.info-label {
+  color: #6c757d;
+  font-size: 0.875rem;
+  margin-bottom: 2px;
+}
+
+.info-value {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #212529;
+}

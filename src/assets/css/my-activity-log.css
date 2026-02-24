@@ -1,0 +1,112 @@
+/* =========================
+   ENTITY BADGES (LOẠI)
+   ========================= */
+.entity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+
+  /* QUAN TRỌNG: ghi đè Bootstrap */
+  background-color: transparent !important;
+  border: 1.5px solid transparent !important;
+
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* CART – xanh lá */
+.entity-badge.cart {
+  color: #2e7d32 !important;
+  border-color: #66bb6a !important;
+  background-color: #e8f5e9 !important;
+}
+
+/* ORDER – xanh biển */
+.entity-badge.order {
+  color: #0d47a1 !important;
+  border-color: #1e88e5 !important;
+  background-color: #e3f2fd !important;
+}
+
+/* BOOKING – tím xanh */
+.entity-badge.booking {
+  color: #4527a0 !important;
+  border-color: #7e57c2 !important;
+  background-color: #ede7f6 !important;
+}
+
+
+/* =========================
+   ACTION (HÀNH ĐỘNG)
+   ========================= */
+.action-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f1f8ff, #ffffff);
+  color: #0d47a1;
+  border: 1px solid #bbdefb;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* =========================
+   RESULT (KẾT QUẢ)
+   ========================= */
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* SUCCESS – xanh lá rõ ràng */
+.result-badge.success {
+  background: linear-gradient(135deg, #e8f5e9, #d0f0dc);
+  color: #1b5e20;
+  border: 1px solid #81c784;
+}
+
+/* FAILED – đỏ cảnh báo */
+.result-badge.failed {
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+  color: #b71c1c;
+  border: 1px solid #e57373;
+}
+
+/* =========================
+   TABLE STYLE
+   ========================= */
+table tr:hover {
+  background-color: #f5faff;
+}
+
+.table thead th {
+  background-color: #f1f8ff;
+  color: #0d47a1;
+  font-weight: 700;
+  border-bottom: 2px solid #bbdefb;
+}
+
+/* =========================
+   PAGE HEADER
+   ========================= */
+.page-wrapper-header {
+  background: linear-gradient(
+    135deg,
+    #e3f2fd,
+    #e8f5e9
+  );
+  border-radius: 12px;
+}

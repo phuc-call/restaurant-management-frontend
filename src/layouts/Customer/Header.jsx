@@ -2,14 +2,15 @@ import React from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { FaSearch, FaShoppingCart } from "react-icons/fa";
 import { Link } from "react-router-dom";
-
+import "../../assets/css/header.css"
 const Header = () => {
   return (
     <Navbar expand="lg" fixed="top" className="custom-header white-header">
       <Container>
-        <Navbar.Brand as={Link} to="/">
-          RESTAURANT
-        </Navbar.Brand>
+    <Navbar.Brand as={Link} to="/" className="brand-gold">
+  <i className="fas fa-crown me-2"></i>
+  Golden Spoon Restaurant
+</Navbar.Brand>
 
         <Navbar.Toggle aria-controls="nav" />
         <Navbar.Collapse id="nav">
@@ -17,17 +18,15 @@ const Header = () => {
             <Nav.Link as={Link} to="/">
               Home
             </Nav.Link>
-            <Nav.Link as={Link} to="/place">
-              Our Place
-            </Nav.Link>
-            <Nav.Link as={Link} to="/menu">
+          
+            <Nav.Link as={Link} to="/ScanQR">
               Menu
             </Nav.Link>
-            <Nav.Link as={Link} to="/reservations">
+            <Nav.Link as={Link} to="/BookingPage">
               Reservations
             </Nav.Link>
-            <Nav.Link as={Link} to="/contact">
-              Contact
+            <Nav.Link as={Link} to="/ViewMenu">
+              View menu
             </Nav.Link>
           </Nav>
 

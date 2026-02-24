@@ -1,7 +1,7 @@
 import React from "react";
 import StatsGrid from "../../layouts/dashboard/StatsGrid";
 import MonthlySalesChart from "../../layouts/dashboard/MonthlySalesChart";
-import SalesDistributionChart from "../../layouts/dashboard/SalesDistributionChart";
+import TableBookingStatusChart from "../../layouts/dashboard/ableBookingStatusChart";
 import RecentActivities from "../../layouts/dashboard/RecentActivities";
 
 const AdminDashboard = () => {
@@ -19,7 +19,7 @@ const AdminDashboard = () => {
         </div>
 
         <div className="col-12 col-lg-6">
-          <SalesDistributionChart />
+          <TableBookingStatusChart />
         </div>
       </div>
 

@@ -1,0 +1,380 @@
+/* ============================================
+   RESPONSIVE MOBILE STYLES
+   ============================================ */
+
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background: #0a0a0a;
+}
+
+/* Prevent horizontal scroll */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Container fluid responsive */
+.container-fluid {
+  padding-left: 15px;
+  padding-right: 15px;
+  max-width: 100%;
+}
+
+/* ============================================
+   TABLET (768px - 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+  /* Header adjustments */
+  .navbar-brand {
+    font-size: 1.3rem !important;
+  }
+
+  /* Menu padding */
+  .menu-page {
+    padding: 20px 15px !important;
+  }
+
+  /* Category sidebar */
+  .card-header {
+    font-size: 0.95rem !important;
+    padding: 12px !important;
+  }
+
+  /* Menu items */
+  h5, h6 {
+    font-size: 0.95rem !important;
+    line-height: 1.3 !important;
+  }
+
+  p {
+    font-size: 0.85rem !important;
+  }
+}
+
+/* ============================================
+   MOBILE (< 768px)
+   ============================================ */
+@media (max-width: 767px) {
+  /* Typography scaling */
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  /* Headers */
+  h1 {
+    font-size: 1.5rem !important;
+  }
+
+  h2 {
+    font-size: 1.3rem !important;
+  }
+
+  h3 {
+    font-size: 1.2rem !important;
+  }
+
+  h4 {
+    font-size: 1.1rem !important;
+  }
+
+  h5 {
+    font-size: 0.95rem !important;
+  }
+
+  h6 {
+    font-size: 0.85rem !important;
+  }
+
+  p {
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Main container */
+  .container-fluid {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  /* Menu page */
+  .menu-page {
+    padding: 15px 10px !important;
+  }
+
+  /* Restaurant header - mobile stack */
+  .menu-page .mb-4 > div {
+    flex-direction: column !important;
+    text-align: center !important;
+    padding: 20px !important;
+  }
+
+  .menu-page .mb-4 img {
+    width: 100px !important;
+    height: 100px !important;
+    margin-bottom: 15px;
+  }
+
+  /* Hide sidebar on mobile */
+  .col-md-2,
+  .col-xl-2,
+  .col-lg-3 {
+    display: none !important;
+  }
+
+  /* Full width for menu and cart */
+  .col-md-7,
+  .col-xl-7,
+  .col-lg-6 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 20px;
+  }
+
+  .col-md-3,
+  .col-xl-3 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Sticky cart on mobile */
+  .sticky-top {
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  /* Menu card adjustments */
+  .menu-item {
+    border-radius: 12px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .menu-item img {
+    height: 150px !important;
+  }
+
+  .menu-item h5 {
+    font-size: 0.9rem !important;
+    -webkit-line-clamp: 2 !important;
+  }
+
+  .menu-item p {
+    font-size: 0.8rem !important;
+    -webkit-line-clamp: 2 !important;
+  }
+
+  .menu-item button {
+    padding: 12px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Cart adjustments */
+  .card-header {
+    font-size: 1rem !important;
+    padding: 12px 15px !important;
+  }
+
+  .list-group-item {
+    padding: 12px !important;
+  }
+
+  /* Cart item text */
+  .list-group-item .fw-semibold {
+    font-size: 0.85rem !important;
+  }
+
+  .list-group-item .text-muted {
+    font-size: 0.8rem !important;
+  }
+
+  /* Buttons */
+  .btn {
+    font-size: 0.85rem !important;
+    padding: 8px 12px !important;
+  }
+
+  .btn-lg {
+    font-size: 0.9rem !important;
+    padding: 10px 16px !important;
+  }
+
+  /* Payment buttons */
+  .card-footer button {
+    padding: 12px !important;
+    font-size: 0.9rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* Badges */
+  .badge {
+    font-size: 0.75rem !important;
+    padding: 4px 8px !important;
+  }
+
+  /* Grid adjustments */
+  .row {
+    margin-left: -8px !important;
+    margin-right: -8px !important;
+  }
+
+  .row > * {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  /* Search/Filter */
+  .card.mb-3 {
+    padding: 10px !important;
+  }
+
+  input[type="search"],
+  input[type="text"] {
+    font-size: 0.9rem !important;
+    padding: 8px 12px !important;
+  }
+
+  /* Pagination */
+  .pagination {
+    font-size: 0.85rem !important;
+  }
+
+  .pagination .page-link {
+    padding: 6px 12px !important;
+  }
+
+  /* Prevent text overflow */
+  * {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Images responsive */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE (< 480px)
+   ============================================ */
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+
+  /* Even smaller text */
+  h3 {
+    font-size: 1.1rem !important;
+  }
+
+  h5 {
+    font-size: 0.85rem !important;
+  }
+
+  p {
+    font-size: 0.8rem !important;
+  }
+
+  /* Tighter spacing */
+  .menu-page {
+    padding: 10px 8px !important;
+  }
+
+  /* Card padding */
+  .card {
+    padding: 10px !important;
+  }
+
+  /* Menu items grid */
+  .col-xs-12,
+  .col-sm-6,
+  .col-lg-4 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Buttons full width */
+  .btn {
+    width: 100%;
+    margin-bottom: 8px !important;
+  }
+
+  /* Cart quantity controls */
+  .d-flex.gap-2 {
+    gap: 6px !important;
+  }
+
+  button[style*="40px"] {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1.1rem !important;
+  }
+
+  /* Total display */
+  .fw-bold[style*="1.7rem"] {
+    font-size: 1.3rem !important;
+  }
+
+  .fw-bold[style*="1.3rem"] {
+    font-size: 1.1rem !important;
+  }
+}
+
+/* ============================================
+   FIX COMMON ISSUES
+   ============================================ */
+
+/* Prevent layout breaks */
+.text-nowrap {
+  white-space: normal !important;
+}
+
+/* Fix button overflow */
+button {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fix long text in cards */
+.card-title,
+.card-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading spinner */
+.spinner-border {
+  width: 2rem !important;
+  height: 2rem !important;
+}
+
+@media (max-width: 767px) {
+  .spinner-border {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+}

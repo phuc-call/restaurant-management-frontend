@@ -1,5 +1,8 @@
+// ============================================
+// 4. AdminLayout.jsx - Cập nhật để loại bỏ padding thừa
+// ============================================
 import React from "react";
-import AdminHeader from "./AdminHeader";
+import AdminHeader from "./DashboardHeader";
 import AdminSidebar from "./AdminSidebar";
 import AdminFooter from "./AdminFooter";
 import { Outlet } from "react-router-dom";
@@ -13,8 +16,9 @@ const AdminLayout = () => {
       <div className="admin-container">
         <AdminSidebar />
 
-        <main className="admin-main w-full max-w-full">
-          <Outlet />
+        {/* KHUNG NỘI DUNG - Loại bỏ padding vì PageWrapper đã có */}
+        <main className="admin-main bg-light">
+          <Outlet context={{ role: "ADMIN" }} />
         </main>
       </div>
 
